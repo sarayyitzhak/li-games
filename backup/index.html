@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LI Games Backup - private backup utility for LI Games</title>
+<meta name="description" content="LI Games Backup is a private, automated utility that copies the LI Games competition history into monthly spreadsheets in the operator's own Google Drive. It is not a public service.">
+<meta name="theme-color" content="#0b0e1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://sarayyitzhak.github.io/li-games/backup/">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="backup.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="./"><img src="../assets/logo.png" alt="" width="40" height="40"><span>LI Games Backup</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="optional" href="#how">How it works</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero solo">
+      <div>
+        <span class="chip">Private utility</span>
+        <h1>A safety copy of the <em>LI Games</em> history.</h1>
+        <p class="lede">LI Games Backup is a private, automated tool run by the operator of the <a href="../">LI Games</a> app. Once a day it saves the competition results, weekly standings and archives as one Excel spreadsheet per month, in a private folder in the operator's own Google Drive, so the history can be restored if the app's database is ever lost.</p>
+        <div class="cta">
+          <a class="btn primary" href="privacy/">Privacy Policy</a>
+          <a class="btn" href="terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="status" role="note">
+      <p><strong>Status: not running yet.</strong> The utility is being set up and tested. Until it starts, no LI Games data has been copied to Google Drive; setup tests use made-up files only. These pages describe how it will work, and they will be updated on the day it starts.</p>
+    </div>
+
+
+    <section id="what" aria-labelledby="what-h">
+      <h2 id="what-h">What it is, and what it is not</h2>
+      <ul class="cards">
+        <li><h3>One owner, one Drive</h3><p>It works for a single person: the operator of LI Games. It uses the operator's own Google account and stores files only in the operator's own Google Drive.</p></li>
+        <li><h3>Not a public service</h3><p>There is nothing to sign up for or sign in to. Players of LI Games do not use it, do not connect to it, and their own Google accounts and Drives are never touched.</p></li>
+        <li><h3>A copy, not a second app</h3><p>It only writes backup files. It does not change LI Games data, and it does not show, share or publish anything.</p></li>
+        <li><h3>Not affiliated</h3><p>It is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn.</p></li>
+      </ul>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>Collects the month</h3><p>A scheduled job in the LI Games backend reads the competition records for each calendar month: display names, game results, scores, weekly standings and archives.</p></li>
+        <li><h3>Checks every file</h3><p>Before a spreadsheet replaces an older one, the job checks it cell by cell against the database. A failed check leaves the previous file untouched.</p></li>
+        <li><h3>Saves it to Google Drive</h3><p>The spreadsheet goes into the "LI Games Backups" folder. A replaced file is kept for a limited time, and the operator is alerted if anything goes wrong.</p></li>
+      </ol>
+      <p class="section-lede">The folder looks like this:</p>
+      <pre class="tree" aria-label="Folder layout">LI Games Backups/
+  2026/
+    <b>2026-10.xlsx</b>    <i>one file per month</i>
+    <b>2026-11.xlsx</b>
+  reference.xlsx     <i>players and groups</i>
+  _versions/         <i>replaced copies, deleted after 90 days</i></pre>
+    </section>
+
+    <section id="access" aria-labelledby="access-h">
+      <h2 id="access-h">The one Google permission it asks for</h2>
+      <div class="band">
+        <p>The utility asks the operator's Google account for a single permission: <strong>"See, edit, create and delete only the specific Google Drive files you use with this app"</strong> (<code>drive.file</code>).</p>
+        <ul>
+          <li><strong>It sees only its own files.</strong> It can open the folder and files it created itself. It cannot see, list or read anything else in the Drive.</li>
+          <li><strong>No other Google data.</strong> It does not ask for Gmail, contacts, calendar, photos or profile information.</li>
+          <li><strong>You can switch it off at any time</strong> in the Google Account settings; see the privacy policy for the steps.</li>
+        </ul>
+        <a class="btn primary" href="privacy/">Read the Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p class="section-lede">Questions, or a request about your data in the LI Games competition? Write to <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>. The LI Games app and its own <a href="../privacy/">privacy policy</a> are at <a href="https://sarayyitzhak.github.io/li-games/">https://sarayyitzhak.github.io/li-games/</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="links"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a><a href="../">LI Games</a><a href="#contact">Contact</a></div>
+    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn. Google Drive is a trademark of Google LLC. LinkedIn is a trademark of LinkedIn Corporation.</p>
+  </footer>
+</div>
+</body>
+</html>

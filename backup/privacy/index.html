@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - LI Games Backup</title>
+<meta name="description" content="How LI Games Backup uses the Google Drive drive.file permission: what it stores in the operator's own Drive, who can access it, how long it is kept and how access is revoked.">
+<meta name="theme-color" content="#0b0e1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://sarayyitzhak.github.io/li-games/backup/privacy/">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../backup.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../../assets/logo.png" alt="" width="40" height="40"><span>LI Games Backup</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="optional" href="../">About</a>
+      <a href="./" aria-current="page">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Privacy Policy - LI Games Backup</h1>
+    <p class="meta">Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+
+    <p>LI Games Backup is a private, automated utility operated by LI Games, Israel ("we"), the operator of the <a href="../../">LI Games</a> app. It saves a copy of the LI Games competition history to Google Drive. You can reach us at <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>.</p>
+    <p>This policy covers the backup utility only. The LI Games app has its own <a href="../../privacy/">privacy policy</a>.</p>
+
+
+    <div class="status" role="note">
+      <p><strong>Status: not running yet.</strong> The utility is being set up and tested. <strong>No LI Games data has been copied to Google Drive so far.</strong> Setup tests use made-up files only, in a separate test folder. Everything below describes what will happen once it is switched on; we will update this page, and the LI Games privacy policy, on that day.</p>
+    </div>
+
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#who">Who uses it and whose Google account</a></li>
+        <li><a href="#permission">The Google permission</a></li>
+        <li><a href="#stored">What is stored</a></li>
+        <li><a href="#access">Who has access</a></li>
+        <li><a href="#keep">How long we keep it</a></li>
+        <li><a href="#revoke">Revoking access and deleting the data</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#limited">Google API Services User Data Policy</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="who">1. Who uses it and whose Google account</h2>
+    <p>Only the operator uses the utility. It connects to <strong>one</strong> Google account, the operator's own, once, when it is set up. Nobody else signs in to it or is asked to connect a Google account to it. <strong>Players of LI Games are not users of this utility</strong>: it never asks them for anything, and it has no access to their Google accounts or their Drives.</p>
+    <p>The only Google user data the utility handles is therefore the operator's own Drive: the folder and files it creates there.</p>
+
+    <h2 id="permission">2. The Google permission</h2>
+    <p>The utility asks for exactly one permission, the Google Drive scope <code>https://www.googleapis.com/auth/drive.file</code>. Google describes it as "See, edit, create and delete only the specific Google Drive files you use with this app".</p>
+    <ul>
+      <li><strong>What it allows:</strong> creating the backup folder and the spreadsheet files in it, reading them back to check them, replacing a spreadsheet with a newer version, and deleting the replaced copies when their retention period ends (<a href="#keep">section 5</a>).</li>
+      <li><strong>What it does not allow:</strong> with this scope the utility can see only the files and folders <strong>it created itself</strong>. It cannot list, open or change anything else in the Drive. It asks for no access to Gmail, Calendar, Contacts, Photos, or the Google profile (name, e-mail address, picture).</li>
+      <li><strong>Why this scope:</strong> it is the narrowest Drive permission that lets the utility create and update its own files, and it keeps the rest of the Drive out of reach.</li>
+      <li><strong>How the permission is kept:</strong> Google gives the utility a long-lived refresh token, which lets the daily job obtain short-lived access tokens without a person signing in. It is stored as an encrypted secret in the backend that runs the job, and never in the source code, in log files or on these pages.</li>
+    </ul>
+
+    <h2 id="stored">3. What is stored</h2>
+    <p>The utility writes spreadsheet (Excel) files into a folder named "LI Games Backups" in the operator's Drive. They contain the LI Games competition records:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+        <tbody>
+          <tr><td>One spreadsheet per calendar month</td><td>The month's game results (puzzle, completion time, metrics, timestamps) with the players' <strong>display names</strong> and internal IDs, plus the daily scores, weekly standings, weekly champions and archives of closed weeks, with group names, time zones and the scoring rules in force</td></tr>
+          <tr><td>A reference spreadsheet</td><td>Players (display names and internal IDs), groups, group membership (role, join and leave dates), games and scoring rules, so the monthly files can be read and restored on their own</td></tr>
+          <tr><td>Reference snapshots</td><td>The same reference data <strong>without any names</strong>, kept as an independent check</td></tr>
+          <tr><td>Replaced copies</td><td>The previous version of a monthly spreadsheet, kept for a limited time after a newer one replaced it (<a href="#keep">section 5</a>)</td></tr>
+          <tr><td>Small technical files</td><td>Bookkeeping about the job's own progress; no player data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Not stored:</strong> e-mail addresses, passwords, sign-in sessions, push-notification tokens, invitation codes, profile-picture links, or anything from a player's Google account.</p>
+    <p>The job also reports to a job-monitoring service, <a href="https://healthchecks.io/">Healthchecks.io</a>, so the operator is alerted if a backup is missed (<a href="#access">section 4</a>). That service receives only technical job status: that a run started, succeeded or failed, with counts and a short reason code. It never receives game results, player information or backup contents, and the files are never sent to it.</p>
+
+    <h2 id="access">4. Who has access</h2>
+    <ul>
+      <li><strong>The operator</strong> can open the files through the operator's Google account. The folder is private. If it is ever shared, it is only with named people, for viewing.</li>
+      <li><strong>The backend that runs the job</strong> (<a href="https://supabase.com/privacy">Supabase</a>, hosted in Seoul, South Korea) reads the competition records from the LI Games database and sends the spreadsheets to Google Drive. The records pass through it in memory and are not kept there as spreadsheet files.</li>
+      <li><strong>Google</strong> stores the files and is bound by its own <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
+      <li><strong>The job-monitoring service</strong> (<a href="https://healthchecks.io/privacy/">Healthchecks.io</a>) receives only technical job status: whether a run started, succeeded or failed, with counts and a short reason code. No game results, player information, display names or backup contents are ever sent to it.</li>
+      <li><strong>Nobody else.</strong> We do not sell, rent or disclose the files or the Google user data, do not use them for advertising, and do not use them to train AI models. People read the files only to restore the competition after a data loss, to answer a request about someone's own data, or to check that the backup works.</li>
+    </ul>
+
+    <h2 id="keep">5. How long we keep it</h2>
+    <ul>
+      <li><strong>Monthly spreadsheets</strong> are kept indefinitely: their purpose is a permanent copy of the competition history. A spreadsheet is rewritten when its data changes.</li>
+      <li><strong>Replaced copies</strong> are kept for 90 days after they were replaced and are then deleted automatically.</li>
+      <li><strong>If a LI Games account is deleted</strong>, the player's name disappears from the current spreadsheets within about a week (a few months are rewritten each day). The replaced copies still contain it until they are deleted, at the latest 90 days plus about a week after the account deletion. On a written request we delete them sooner, once the current spreadsheets have been rewritten. The player's results stay under the internal ID, which is pseudonymised and not fully anonymous. The <a href="../../privacy/">LI Games privacy policy</a> explains this for players.</li>
+      <li>Google may keep a deleted file for a short time under its own policies.</li>
+    </ul>
+
+    <h2 id="revoke">6. Revoking access and deleting the data</h2>
+    <ul>
+      <li><strong>Revoke the permission</strong> in the Google Account: open <a href="https://myaccount.google.com/connections">Your connections to third-party apps and services</a>, choose "LI Games Backup" and select "Delete all connections" (the wording may vary). The utility can then no longer reach the Drive: the daily job fails and alerts the operator, and nothing more is written.</li>
+      <li><strong>Revoking does not delete files.</strong> The folder and its files stay in the Drive until the operator deletes them in Drive. The operator can do that at any time, and can then also delete the backend secrets.</li>
+      <li><strong>To have your own data erased from the backup,</strong> delete your LI Games account in the app, or write to <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>.</li>
+    </ul>
+
+    <h2 id="security">7. Security</h2>
+    <p>The Google account that owns the backup is protected by its sign-in and 2-Step Verification. The files are ordinary spreadsheets: we do not add our own encryption to them, and access is limited to the account owner. The refresh token and the other credentials are stored as backend secrets, are kept out of logs and messages, and are replaced if they are ever exposed. Every backup file is checked against the database before it replaces an older one, and a damaged or missing file is detected on the next daily run.</p>
+
+    <h2 id="limited">8. Google API Services User Data Policy</h2>
+    <p>LI Games Backup's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2 id="changes">9. Changes</h2>
+    <p>If this policy changes, we will update this page and the date at the top. The latest version is always at <a href="https://sarayyitzhak.github.io/li-games/backup/privacy/">https://sarayyitzhak.github.io/li-games/backup/privacy/</a>.</p>
+
+    <h2 id="contact">10. Contact</h2>
+    <p>LI Games, Israel - <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="links"><a href="../">About</a><a href="./">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="../../">LI Games</a></div>
+    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn. Google Drive is a trademark of Google LLC. LinkedIn is a trademark of LinkedIn Corporation.</p>
+  </footer>
+</div>
+</body>
+</html>

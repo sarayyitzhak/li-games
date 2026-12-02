@@ -1,0 +1,15 @@
+/* LI Games Backup pages (/backup/...). Loaded AFTER the shared ../styles.css, so nothing here changes the other pages. */
+.status { border: 1px solid #4a3714; background: #2e220f; color: #f3dcae; border-radius: var(--r-md); padding: 1rem 1.2rem; margin: 1.4rem 0; }
+.status.live { border-color: #1f4a3a; background: #0f2a22; color: #bfeadb; }
+.status strong { color: inherit; }
+.status p { margin: 0.3rem 0; color: inherit; }
+.tree { background: var(--sunken); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.2rem; margin: 0; font: 500 0.92rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d3d9e6; overflow-x: auto; white-space: pre; direction: ltr; }
+.tree b { color: var(--gold); font-weight: 700; }
+.tree i { color: var(--faint); font-style: normal; }
+.grant { display: grid; gap: 1rem; margin: 1.2rem 0 0; }
+.grant > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.2rem; }
+.grant h3 { margin: 0 0 0.3rem; font-size: 1.02rem; }
+.grant p { margin: 0.3rem 0; color: var(--soft); }
+.grant code, .prose code { font: 600 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--sunken); border: 1px solid var(--line); padding: 0.05em 0.35em; border-radius: 6px; overflow-wrap: anywhere; }
+@media (min-width: 48rem) { .grant { grid-template-columns: 1fr 1fr; } }
+.hero.solo { grid-template-columns: 1fr; }
