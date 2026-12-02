@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LI Games Backup - private backup utility for LI Games</title>
-<meta name="description" content="LI Games Backup is a private, automated utility that copies the LI Games competition history into monthly spreadsheets in the operator's own Google Drive. It is not a public service.">
+<meta name="description" content="LI Games Backup is a private, automated utility that copies the LI Games competition history into monthly compressed data files in a private storage bucket of the operator. It is not a public service.">
 <meta name="theme-color" content="#0b0e1a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://sarayyitzhak.github.io/li-games/backup/">
@@ -31,7 +31,7 @@
       <div>
         <span class="chip">Private utility</span>
         <h1>A safety copy of the <em>LI Games</em> history.</h1>
-        <p class="lede">LI Games Backup is a private, automated tool run by the operator of the <a href="../">LI Games</a> app. Once a day it saves the competition results, weekly standings and archives as one Excel spreadsheet per month, in a private folder in the operator's own Google Drive, so the history can be restored if the app's database is ever lost.</p>
+        <p class="lede">LI Games Backup is a private, automated tool run by the operator of the <a href="../">LI Games</a> app. Once a day it saves the competition results, weekly standings and archives as one compressed data file (JSON) per month, in a private storage bucket at Backblaze B2 that belongs to the operator, so the history can be restored if the app's database is ever lost.</p>
         <div class="cta">
           <a class="btn primary" href="privacy/">Privacy Policy</a>
           <a class="btn" href="terms/">Terms of Service</a>
@@ -41,44 +41,47 @@
 
 
     <div class="status" role="note">
-      <p><strong>Status: not running yet.</strong> The utility is being set up and tested. Until it starts, no LI Games data has been copied to Google Drive; setup tests use made-up files only. These pages describe how it will work, and they will be updated on the day it starts.</p>
+      <p><strong>Status: not running yet.</strong> The utility is being set up and tested. Until it starts, no LI Games data has been copied to the storage bucket; setup tests use made-up data only. These pages describe how it will work, and they will be updated on the day it starts.</p>
     </div>
 
 
     <section id="what" aria-labelledby="what-h">
       <h2 id="what-h">What it is, and what it is not</h2>
       <ul class="cards">
-        <li><h3>One owner, one Drive</h3><p>It works for a single person: the operator of LI Games. It uses the operator's own Google account and stores files only in the operator's own Google Drive.</p></li>
-        <li><h3>Not a public service</h3><p>There is nothing to sign up for or sign in to. Players of LI Games do not use it, do not connect to it, and their own Google accounts and Drives are never touched.</p></li>
+        <li><h3>One owner, one bucket</h3><p>It works for a single person: the operator of LI Games. It uses the operator's own Backblaze B2 account and stores files only in one private bucket of that account.</p></li>
+        <li><h3>Not a public service</h3><p>There is nothing to sign up for or sign in to. Players of LI Games do not use it, do not connect to it, and their own accounts and files are never touched.</p></li>
         <li><h3>A copy, not a second app</h3><p>It only writes backup files. It does not change LI Games data, and it does not show, share or publish anything.</p></li>
-        <li><h3>Not affiliated</h3><p>It is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn.</p></li>
+        <li><h3>Not affiliated</h3><p>It is an independent tool. It is not affiliated with, endorsed by or sponsored by Backblaze, Google or LinkedIn.</p></li>
       </ul>
     </section>
 
     <section id="how" aria-labelledby="how-h">
       <h2 id="how-h">How it works</h2>
       <ol class="steps">
-        <li><h3>Collects the month</h3><p>A scheduled job in the LI Games backend reads the competition records for each calendar month: display names, game results, scores, weekly standings and archives.</p></li>
-        <li><h3>Checks every file</h3><p>Before a spreadsheet replaces an older one, the job checks it cell by cell against the database. A failed check leaves the previous file untouched.</p></li>
-        <li><h3>Saves it to Google Drive</h3><p>The spreadsheet goes into the "LI Games Backups" folder. A replaced file is kept for a limited time, and the operator is alerted if anything goes wrong.</p></li>
+        <li><h3>Collects the month</h3><p>A scheduled job in the LI Games backend reads the competition records for each calendar month: display names, game results, scores, weekly standings, scoring rules and archives.</p></li>
+        <li><h3>Checks every file</h3><p>Before a file replaces an older one, the job reads it back and checks it against the database. A failed check leaves the previous file untouched.</p></li>
+        <li><h3>Saves it to the bucket</h3><p>The file goes into the private bucket over an encrypted (HTTPS) connection. A replaced file is kept for a limited time, and the operator is alerted if anything goes wrong.</p></li>
       </ol>
       <p class="section-lede">The folder looks like this:</p>
-      <pre class="tree" aria-label="Folder layout">LI Games Backups/
+      <pre class="tree" aria-label="Bucket layout">private bucket/
   2026/
-    <b>2026-10.xlsx</b>    <i>one file per month</i>
-    <b>2026-11.xlsx</b>
-  reference.xlsx     <i>players and groups</i>
+    <b>2026-10.json.gz</b> <i>one file per month</i>
+    <b>2026-11.json.gz</b>
+  reference.json.gz  <i>players, groups, rules</i>
+  manifest.json      <i>list of files + checksums</i>
+  restore.py, README.md, schema.json
   _versions/         <i>replaced copies, deleted after 90 days</i></pre>
+      <p class="section-lede">The restore instructions and a small restore script are stored next to the data, so the history can be rebuilt without the live LI Games database.</p>
     </section>
 
     <section id="access" aria-labelledby="access-h">
-      <h2 id="access-h">The one Google permission it asks for</h2>
+      <h2 id="access-h">Access to the bucket</h2>
       <div class="band">
-        <p>The utility asks the operator's Google account for a single permission: <strong>"See, edit, create and delete only the specific Google Drive files you use with this app"</strong> (<code>drive.file</code>).</p>
+        <p>The daily job uses <strong>one storage access key</strong> that is limited to a single private bucket of the operator's Backblaze B2 account.</p>
         <ul>
-          <li><strong>It sees only its own files.</strong> It can open the folder and files it created itself. It cannot see, list or read anything else in the Drive.</li>
-          <li><strong>No other Google data.</strong> It does not ask for Gmail, contacts, calendar, photos or profile information.</li>
-          <li><strong>You can switch it off at any time</strong> in the Google Account settings; see the privacy policy for the steps.</li>
+          <li><strong>The bucket is private.</strong> Nothing in it is publicly readable, and there are no public links.</li>
+          <li><strong>No other data.</strong> The key gives no access to other buckets or to any player account.</li>
+          <li><strong>It can be switched off at any time</strong> by deleting the key in the storage account; see the privacy policy for the steps.</li>
         </ul>
         <a class="btn primary" href="privacy/">Read the Privacy Policy</a>
       </div>
@@ -92,7 +95,7 @@
 
   <footer class="site-footer">
     <div class="links"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a><a href="../">LI Games</a><a href="#contact">Contact</a></div>
-    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn. Google Drive is a trademark of Google LLC. LinkedIn is a trademark of LinkedIn Corporation.</p>
+    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Backblaze, Google or LinkedIn. Backblaze is a trademark of Backblaze, Inc. LinkedIn is a trademark of LinkedIn Corporation.</p>
   </footer>
 </div>
 </body>

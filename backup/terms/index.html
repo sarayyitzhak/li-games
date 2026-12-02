@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service - LI Games Backup</title>
-<meta name="description" content="Short terms for LI Games Backup, a private utility that saves LI Games competition data to the operator's own Google Drive. It is not offered to the public.">
+<meta name="description" content="Short terms for LI Games Backup, a private utility that saves LI Games competition data to a private storage bucket of the operator. It is not offered to the public.">
 <meta name="theme-color" content="#0b0e1a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://sarayyitzhak.github.io/li-games/backup/terms/">
@@ -33,22 +33,22 @@
     <p>These terms apply to LI Games Backup, a private utility operated by LI Games, Israel ("we"). They are short because the utility is small.</p>
 
     <h2 id="what">1. What it is</h2>
-    <p>LI Games Backup is an automated tool that saves a copy of the LI Games competition data, as spreadsheets, to a Google Drive folder owned by the operator. It is described on the <a href="../">about page</a>.</p>
+    <p>LI Games Backup is an automated tool that saves a copy of the LI Games competition data, as compressed data files, to a private storage bucket owned by the operator at Backblaze B2. It is described on the <a href="../">about page</a>.</p>
 
     <h2 id="who">2. Who it is for</h2>
-    <p>It is <strong>not a public service</strong>. It has no accounts, sign-up or customers, and only the operator uses it, with the operator's own Google account. Players of LI Games are not users of it and do not enter into these terms; their relationship with us is the LI Games app and its <a href="../../privacy/">privacy policy</a>.</p>
+    <p>It is <strong>not a public service</strong>. It has no accounts, sign-up or customers, and only the operator uses it, with the operator's own storage account. Players of LI Games are not users of it and do not enter into these terms; their relationship with us is the LI Games app and its <a href="../../privacy/">privacy policy</a>.</p>
 
-    <h2 id="google">3. Google</h2>
-    <p>The operator's use of Google Drive is subject to Google's own terms and policies. The utility asks for the narrow <code>drive.file</code> permission described in the <a href="../privacy/">privacy policy</a> and uses Google data only as that policy says.</p>
+    <h2 id="provider">3. Storage provider</h2>
+    <p>The operator's use of Backblaze B2 is subject to the provider's own terms and policies. The utility uses one access key limited to a single private bucket, as described in the <a href="../privacy/">privacy policy</a>.</p>
 
     <h2 id="privacy">4. Privacy</h2>
     <p>What is stored, who can access it, how long it is kept and how access is revoked is set out in the <a href="../privacy/">privacy policy</a>.</p>
 
     <h2 id="best-effort">5. No guarantee</h2>
-    <p>The backup is a safety measure made on a best-effort basis, provided "as is" and without warranty. It runs daily and checks its own files, but we cannot promise that a backup will always exist, be current or be restorable, for example if Google, the database provider or the network fails. Do not rely on it as the only copy of anything irreplaceable. To the extent the law allows, we are not liable for loss arising from its use or from its not working.</p>
+    <p>The backup is a safety measure made on a best-effort basis, provided "as is" and without warranty. It runs daily and checks its own files, but we cannot promise that a backup will always exist, be current or be restorable, for example if the storage provider, the database provider or the network fails. Do not rely on it as the only copy of anything irreplaceable. To the extent the law allows, we are not liable for loss arising from its use or from its not working.</p>
 
     <h2 id="changes">6. Stopping and changes</h2>
-    <p>We may change, pause or stop the utility at any time, and the operator can revoke its Google access at any time (<a href="../privacy/#revoke">how</a>). Files already in the Drive stay there until the operator deletes them. If these terms change, we will update this page and the date at the top.</p>
+    <p>We may change, pause or stop the utility at any time, and the operator can switch off its storage access at any time (<a href="../privacy/#revoke">how</a>). Files already in the bucket stay there until the operator deletes them. If these terms change, we will update this page and the date at the top.</p>
 
     <h2 id="contact">7. Contact</h2>
     <p>LI Games, Israel - <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a></p>
@@ -56,7 +56,7 @@
 
   <footer class="site-footer">
     <div class="links"><a href="../">About</a><a href="../privacy/">Privacy Policy</a><a href="./">Terms of Service</a><a href="../../">LI Games</a></div>
-    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Google or LinkedIn. Google Drive is a trademark of Google LLC. LinkedIn is a trademark of LinkedIn Corporation.</p>
+    <p>&copy; 2026 LI Games. LI Games Backup is an independent tool. It is not affiliated with, endorsed by or sponsored by Backblaze, Google or LinkedIn. Backblaze is a trademark of Backblaze, Inc. LinkedIn is a trademark of LinkedIn Corporation.</p>
   </footer>
 </div>
 </body>
