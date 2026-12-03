@@ -28,7 +28,7 @@
 
   <main id="main" class="prose">
     <h1>Privacy Policy - LI Games Backup</h1>
-    <p class="meta">Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="meta">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
 
     <p>LI Games Backup is a private, automated utility operated by LI Games, Israel ("we"), the operator of the <a href="../../">LI Games</a> app. It saves a copy of the LI Games competition history to a private storage bucket at Backblaze B2. You can reach us at <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>.</p>
     <p>This policy covers the backup utility only. The LI Games app has its own <a href="../../privacy/">privacy policy</a>.</p>
@@ -74,7 +74,7 @@
           <tr><td>One file per calendar month</td><td>The month's game results (puzzle, completion time, metrics, timestamps) with the players' <strong>internal IDs</strong>, the daily scores, weekly standings, weekly champions and archives of closed weeks</td></tr>
           <tr><td>A reference file</td><td>Players (<strong>display names</strong> and internal IDs), groups (names, time zones), group membership (role, join and leave dates), games, the scoring rules and game sets that applied in each period, and each player's own app settings (notification preferences, home-screen choice and hidden games), so the monthly files can be read and restored on their own</td></tr>
           <tr><td>A manifest, a format description and a restore script</td><td>A list of the files with their checksums and row counts, a description of the format and a small script that rebuilds the data; no player data</td></tr>
-          <tr><td>Replaced copies</td><td>The previous version of a file, kept for a limited time after a newer one replaced it (<a href="#keep">section 5</a>)</td></tr>
+          <tr><td>Earlier versions</td><td>Every earlier version of a file that a newer one replaced, kept as part of the history (<a href="#keep">section 5</a>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -93,8 +93,8 @@
     <h2 id="keep">5. How long we keep it</h2>
     <ul>
       <li><strong>Monthly files</strong> are kept indefinitely: their purpose is a permanent copy of the competition history. A file is rewritten when its data changes.</li>
-      <li><strong>Replaced copies</strong> are kept for 90 days after they were replaced and are then deleted automatically.</li>
-      <li><strong>If a LI Games account is deleted</strong>, the player's display name disappears from the current reference file at the next daily run (display names are stored only in that file). The replaced copies still contain it until they are deleted, at the latest 90 days plus a few days after the account deletion. On a written request we delete them sooner. The player's results stay under the internal ID, which is pseudonymised and not fully anonymous. The <a href="../../privacy/">LI Games privacy policy</a> explains this for players.</li>
+      <li><strong>Earlier versions</strong> of the files are <strong>also kept indefinitely</strong>. Nothing in the system deletes a file or an earlier version automatically; the storage has no automatic expiry rule.</li>
+      <li><strong>If a LI Games account is deleted</strong>, the player's display name disappears from the current reference file at the next daily run (display names are stored only in that file). Because earlier versions are kept, we remove the name from them explicitly: within 30 days of the deletion we replace every earlier version of that file that contains the name with a copy that does not (the history stays, the name does not) and permanently delete the original. This is done by hand and recorded. The player's results stay under the internal ID, which is pseudonymised and not fully anonymous. The <a href="../../privacy/">LI Games privacy policy</a> explains this for players.</li>
       <li>The storage provider may keep a deleted file for a short time under its own policies.</li>
     </ul>
 

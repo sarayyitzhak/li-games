@@ -60,7 +60,7 @@
       <ol class="steps">
         <li><h3>Collects the month</h3><p>A scheduled job in the LI Games backend reads the competition records for each calendar month: display names, game results, scores, weekly standings, scoring rules and archives.</p></li>
         <li><h3>Checks every file</h3><p>Before a file replaces an older one, the job reads it back and checks it against the database. A failed check leaves the previous file untouched.</p></li>
-        <li><h3>Saves it to the bucket</h3><p>The file goes into the private bucket over an encrypted (HTTPS) connection. A replaced file is kept for a limited time, and the operator is alerted if anything goes wrong.</p></li>
+        <li><h3>Saves it to the bucket</h3><p>The file goes into the private bucket over an encrypted (HTTPS) connection. A replaced file is kept as an earlier version, nothing is deleted automatically, and the operator is alerted if anything goes wrong or the storage allowance is getting full.</p></li>
       </ol>
       <p class="section-lede">The folder looks like this:</p>
       <pre class="tree" aria-label="Bucket layout">private bucket/
@@ -70,7 +70,7 @@
   reference.json.gz  <i>players, groups, rules</i>
   manifest.json      <i>list of files + checksums</i>
   restore.py, README.md, schema.json
-  _versions/         <i>replaced copies, deleted after 90 days</i></pre>
+  _versions/         <i>copies of replaced files, kept forever</i></pre>
       <p class="section-lede">The restore instructions and a small restore script are stored next to the data, so the history can be rebuilt without the live LI Games database.</p>
     </section>
 
