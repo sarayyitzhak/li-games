@@ -27,7 +27,7 @@
 
   <main id="main" class="prose">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: <time datetime="2026-11-15">15 November 2026</time></p>
+    <p class="meta">Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
 
     <p>LI Games is a small app for friends to compare results in daily puzzle games and keep weekly standings in private groups. It is operated by LI Games, Israel ("we"). You can reach us at <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>.</p>
     <p>This policy explains what the app collects, why, who sees it, how long we keep it, and how you can have it deleted.</p>
@@ -114,7 +114,7 @@
     <ul>
       <li><strong>Members of your groups</strong> see your display name, your avatar, your results for a puzzle once you have submitted your own result for that puzzle, and the standings and statistics built from results.</li>
       <li><strong>Nobody else</strong> can read your results, groups or settings: database rules restrict each person to what they are allowed to see.</li>
-      <li><strong>We (the operator)</strong> can access the database to run and repair the service.</li>
+      <li><strong>We (the operator)</strong> can access the database to run and repair the service, and the competition backup files in our private storage bucket (Backblaze B2).</li>
       <li>Notification text can mention other group members by their display name (for example "Dana overtook you"); that text is delivered to the other member's phone.</li>
     </ul>
 
@@ -124,6 +124,8 @@
         <thead><tr><th scope="col">Provider</th><th scope="col">What for</th><th scope="col">What it receives</th></tr></thead>
         <tbody>
           <tr><td><a href="https://supabase.com/privacy">Supabase</a> (hosted in Seoul, South Korea)</td><td>Database, sign-in, backend functions</td><td>Everything described in section 1</td></tr>
+          <tr><td><a href="https://www.backblaze.com/company/policy/privacy">Backblaze B2</a> (our backup storage, EU Central (Amsterdam, Netherlands))</td><td>Storing our competition backup: monthly compressed data files in a private bucket of the operator's account (the utility that does this has its own <a href="../backup/privacy/">privacy policy</a>)</td><td>Display names, internal IDs, game results, scores, standings, group names and your app settings (notification preferences, home-screen choice, hidden games); <strong>not</strong> e-mail addresses, passwords, push tokens, sign-in sessions, invitation codes or profile-picture links. We add no encryption of our own to the files: the bucket is private, reachable only with one limited access key over HTTPS, the provider encrypts the stored files at rest, and the account is protected by sign-in and two-step verification</td></tr>
+          <tr><td><a href="https://policies.google.com/privacy">Google Drive</a> (a private folder of the operator's Google account)</td><td>Storing a second copy of our account recovery list (see section 6)</td><td>A list linking each account's internal ID to the e-mail address used to sign in, and whether that is Google or e-mail and password. No passwords, no names</td></tr>
           <tr><td><a href="https://expo.dev/privacy">Expo</a></td><td>Delivering push notifications and app updates</td><td>Push tokens and notification text; technical request data for updates</td></tr>
           <tr><td><a href="https://policies.google.com/privacy">Google</a> (sign-in; push service on Android) and <a href="https://www.apple.com/legal/privacy/">Apple</a> (push service on iOS)</td><td>The sign-in you choose; notification delivery</td><td>The data those services need for that purpose</td></tr>
         </tbody>
@@ -141,13 +143,15 @@
           <tr><td>Your game results, closed-week archives and statistics</td><td>Kept after your account is deleted, in <strong>pseudonymised</strong> form: tied to an internal ID, not to your name, e-mail address or sign-in. Not fully anonymous (<a href="#delete">section 7</a>)</td></tr>
           <tr><td>Sign-in session records (IP address, device or app type)</td><td>Deleted when you sign out in the app or your account is deleted; no automatic expiry, so an abandoned session can remain until the account is deleted</td></tr>
           <tr><td>Notification log (internal, used to avoid sending a notification twice)</td><td>Automatically deleted after 21 days</td></tr>
-          <tr><td>Database backups</td><td>Our database provider makes no scheduled backups on our current plan. We sometimes make a manual copy of the database (for example before maintenance). Manual copies, and any working or test copy restored from one, are kept only on the operator's own computer. We review them every two weeks, keep a log of each review, and delete any copy older than 60 days.</td></tr>
+          <tr><td><strong>Competition backup</strong> (monthly compressed data files in a private Backblaze B2 bucket)</td><td>Once a day an automatic job writes the competition records (display names, internal IDs, results, scores, standings, group names) into one data file per calendar month. The monthly files are kept <strong>indefinitely</strong>, so that the competition history can be restored if the database is lost. A file is rewritten when its data changes; the replaced versions are <strong>also kept indefinitely</strong> and nothing is deleted automatically. If your account is deleted, your name disappears from the current backup at the next daily run (names are stored only in one small reference file), and we explicitly remove it from every earlier version within 30 days of the deletion (<a href="#delete">section 7</a>).</td></tr>
+          <tr><td><strong>Account recovery list</strong> (internal ID, sign-in e-mail address, Google or e-mail and password)</td><td>The operator keeps this list only so that accounts can be re-created if the database is lost. It is stored on the operator's encrypted computer and in a private Google Drive folder, is replaced about monthly, and a deleted account's address is removed from it within 30 days.</td></tr>
+          <tr><td>Database backups by our database provider, and manual copies</td><td>Our database provider makes no scheduled backups on our current plan. We sometimes make a manual copy of the database (for example before maintenance). Manual copies, and any working or test copy restored from one, are kept only on the operator's own computer. We review them every two weeks, keep a log of each review, and delete any copy older than 60 days.</td></tr>
           <tr><td>Provider logs</td><td>According to each provider's own policy</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>A manual copy is a snapshot: if your account is deleted after a copy was made, your data stays in that copy until the copy is deleted.</p>
+    <p>A backup is a snapshot: if your account is deleted after a copy was made, your data stays in that copy until it is deleted: a manual copy after at most 60 days, and earlier versions of a competition backup file are kept indefinitely, so we remove your name from them explicitly when you delete your account.</p>
 
     <h2 id="delete">7. Deleting your account</h2>
 
@@ -161,7 +165,11 @@
     <p><strong>Not part of the immediate deletion.</strong> The following can remain for a limited time, and why:</p>
     <ul>
       <li><strong>Our notification log:</strong> a notification that mentions your name may remain for up to 21 days, then it is deleted automatically.</li>
-      <li><strong>Backups:</strong> a manual copy of the database made before you deleted your account keeps your data until that copy is deleted: once it is older than 60 days, at the latest at our next two-weekly review (<a href="#keep">section 6</a>).</li>
+      <li><strong>Backups:</strong>
+        <strong>Current competition backup:</strong> your display name is stored only in one small reference file, which is rewritten at the next daily run after the change, so within about a day after you delete your account no current file contains your name any more (you appear as "Former player", as in the app).
+        <strong>Older versions:</strong> the versions that those rewrites replaced are kept indefinitely and would still contain your name, so we remove it from them explicitly: within 30 days after you delete your account we replace each earlier version that contains your name with a copy that does not, and permanently delete the original. This is done by hand and recorded.
+        Your results and the internal ID they are tied to stay in the competition history in pseudonymised form, as described above. Backblaze B2, which stores the files, may keep a deleted file for a short time under its own policies. A manual copy of the database made before you deleted your account keeps your data until that copy is deleted: once it is older than 60 days, at the latest at our next two-weekly review (<a href="#keep">section 6</a>).
+        <strong>Recovery list:</strong> the e-mail address you signed in with is removed from the recovery list, on the computer and in the Google Drive copy, within 30 days after you delete your account.</li>
       <li><strong>Other systems and people:</strong> messages already delivered to other people's phones stay on those phones; our providers keep technical logs under their own policies (<a href="#keep">section 6</a>); your Google account keeps listing LI Games as a connected app until you remove it in your Google Account settings (<a href="#google">section 2</a>); other members may remember who the player was; a group's <strong>name</strong> is whatever its members chose, so rename it first if it contains your name.</li>
     </ul>
     
