@@ -27,7 +27,7 @@
 
   <main id="main" class="prose">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+    <p class="meta">Last updated: <time datetime="2026-12-29">29 December 2026</time></p>
 
     <p>LI Games is a small app for friends to compare results in daily puzzle games and keep weekly standings in private groups. It is operated by LI Games, Israel ("we"). You can reach us at <a href="mailto:l.i.games2026@gmail.com">l.i.games2026@gmail.com</a>.</p>
     <p>This policy explains what the app collects, why, who sees it, how long we keep it, and how you can have it deleted.</p>
@@ -68,7 +68,8 @@
 
     <h3>Your game results</h3>
     <ul>
-      <li>For each puzzle you record: the game, the puzzle (date and number), your <strong>completion time</strong>, any counted metrics (such as backtracks) and when you submitted it. You record results by sharing from the LinkedIn game to LI Games or by pasting the share text. The text is read <strong>on your phone</strong>; <strong>we do not store the shared text itself</strong>, only the time and metrics.</li>
+      <li>For each puzzle you record: the game, the puzzle (date and number), your <strong>completion time</strong>, any counted metrics (such as backtracks) and when you submitted it. You record results by sharing from the LinkedIn game to LI Games or by pasting the share text. The text is read <strong>on your phone</strong>; <strong>we do not store the shared text itself on our servers</strong>, only the time and metrics.</li>
+      <li><strong>Results you have not confirmed yet</strong> are kept <strong>only on your phone</strong>, separately for each account used on it, so that they are not lost if you close the app: the game, the puzzle number, the time, the metrics, when you shared it and any corrections you typed. If a shared text cannot be read yet (for example without a connection), the text itself is kept on your phone until it can be. We do not save these pending results on our servers, nobody else can see them, and they do not count in any group until you confirm them. The app only asks our server whether you already have a saved result for that puzzle.</li>
     </ul>
 
     <h3>Groups</h3>
@@ -141,6 +142,7 @@
         <tbody>
           <tr><td>Account, profile, settings, push tokens</td><td>Until your account is deleted (a push token the push service reports as invalid is disabled and no longer used, and a disabled token is removed after 30 days)</td></tr>
           <tr><td>Your game results, closed-week archives and statistics</td><td>Kept after your account is deleted, in <strong>pseudonymised</strong> form: tied to an internal ID, not to your name, e-mail address or sign-in. Not fully anonymous (<a href="#delete">section 7</a>)</td></tr>
+          <tr><td>Results you have not confirmed yet (only on your phone)</td><td>Until you confirm them and they are saved, delete them in the app, delete your account in the app on that phone, or remove the app. Signing out does not remove them: they wait for the same account. If you use your phone's own backup, it may include a copy</td></tr>
           <tr><td>Sign-in session records (IP address, device or app type)</td><td>Deleted when you sign out in the app or your account is deleted; no automatic expiry, so an abandoned session can remain until the account is deleted</td></tr>
           <tr><td>Notification log (internal, used to avoid sending a notification twice)</td><td>Automatically deleted after 21 days</td></tr>
           <tr><td><strong>Competition backup</strong> (monthly compressed data files in a private Backblaze B2 bucket)</td><td>Once a day an automatic job writes the competition records (display names, internal IDs, results, scores, standings, group names) into one data file per calendar month. The monthly files are kept <strong>indefinitely</strong>, so that the competition history can be restored if the database is lost. A file is rewritten when its data changes; the replaced versions are <strong>also kept indefinitely</strong> and nothing is deleted automatically. If your account is deleted, your name disappears from the current backup at the next daily run (names are stored only in one small reference file), and we explicitly remove it from every earlier version within 30 days of the deletion (<a href="#delete">section 7</a>).</td></tr>
